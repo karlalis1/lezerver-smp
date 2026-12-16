@@ -7,6 +7,7 @@ async function main() {
   $("ip-value").textContent = data.ip || "Kommt zum Start";
   $("ver").textContent = data.version || "–";
   $("cta").href = $("cta2").href = data.signup;
+  if (data.donate) $("donate").href = data.donate; else $("spenden").remove();
   if (!data.ip) { $("ip").disabled = true; $("ip-copy").textContent = "Server noch nicht online"; }
   else $("ip").onclick = async () => {
     try { await navigator.clipboard.writeText(data.ip); $("ip-copy").textContent = "Kopiert"; }
