@@ -1,0 +1,26 @@
+{
+  "name": "Le Zerver SMP",
+  "ip": "",
+  "version": "Java 26.3",
+  "signup": "https://forms.gle/EB9zLp5A5N6tV8Ez8",
+  "bluemap": "",
+  "discord": "",
+  "modpack": {
+    "url": "",
+    "name": "Le Zerver Modpack",
+    "version": "",
+    "note": "Kommt bald. Simple Voice Chat brauchst du trotzdem schon jetzt."
+  },
+  "announcements": [
+    {
+      "date": "2026-12-16",
+      "title": "Der Spawn steht",
+      "text": "Die Wolkeninsel ist fertig: Bühne, Sitzkissen, Elytra-Start. Bis zum Start bleiben alle am Spawn."
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Anmeldung offen",
+      "text": "Formular ausfüllen, dann kommst du auf die Whitelist."
+    }
+  ]
+}

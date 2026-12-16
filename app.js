@@ -1,0 +1,79 @@
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+async function main() {
+  const data = await (await fetch("data.json", { cache: "no-store" })).json();
+
+  $("ip-value").textContent = data.ip || "Kommt zum Start";
+  $("ver").textContent = data.version || "–";
+  $("cta").href = $("cta2").href = data.signup;
+  if (!data.ip) { $("ip").disabled = true; $("ip-copy").textContent = "Server noch nicht online"; }
+  else $("ip").onclick = async () => {
+    try { await navigator.clipboard.writeText(data.ip); $("ip-copy").textContent = "Kopiert"; }
+    catch { $("ip-copy").textContent = "Bitte markieren und kopieren"; }
+    setTimeout(() => ($("ip-copy").textContent = "Klicken zum Kopieren"), 2000);
+  };
+
+  // https pages may not frame http: embed only when the map has https, else a big link card
+  const map = $("map-box");
+  if (!data.bluemap) {
+    map.classList.add("map-link");
+    const b = el("div", "map-big");
+    b.append(el("strong", null, "Karte kommt zum Start"), el("span", null, "Die Live-Karte der ganzen Welt geht zusammen mit dem Server online."));
+    map.append(b);
+  } else if (data.bluemap.startsWith("https://")) {
+    const f = el("iframe"); f.src = data.bluemap; f.title = "BlueMap Live-Karte"; f.loading = "lazy";
+    map.append(f);
+    const a = el("a", "map-open", "Im Vollbild öffnen →"); a.href = data.bluemap; a.target = "_blank"; a.rel = "noopener";
+    map.append(a);
+  } else {
+    map.classList.add("map-link");
+    const a = el("a", "map-big"); a.href = data.bluemap; a.target = "_blank"; a.rel = "noopener";
+    a.append(el("strong", null, "Karte öffnen →"), el("span", null, "Die ganze Welt in 3D, live aktualisiert. Schau, wer wo baut."));
+    map.append(a);
+  }
+
+  const list = $("news-list");
+  for (const n of data.announcements || []) {
+    const c = el("article", "card post");
+    c.append(el("time", null, new Date(n.date + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })), el("h3", null, n.title), el("p", null, n.text));
+    list.append(c);
+  }
+  if (!list.children.length) list.append(el("p", "muted", "Noch keine Neuigkeiten."));
+
+  const mp = $("modpack"), m = data.modpack || {};
+  if (m.url) {
+    const a = el("a", "link", `${m.name}${m.version ? " " + m.version : ""} herunterladen →`); a.href = m.url;
+    mp.append(a);
+  }
+  if (m.note) mp.append(el("p", null, m.note));
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
+
+  if (!data.ip) { $("status-text").textContent = "Server startet bald"; return; }
+  status(data);
+  setInterval(() => status(data), 60000);
+}
+
+async function status(data) {
+  const box = $("status"), txt = $("status-text"), ul = $("players");
+  try {
+    const s = await (await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(data.ip)}`)).json();
+    box.classList.toggle("on", !!s.online);
+    box.classList.toggle("off", !s.online);
+    if (!s.online) { txt.textContent = "Server offline"; ul.replaceChildren(); return; }
+    const p = s.players || {};
+    txt.textContent = `Online · ${p.online ?? 0} von ${p.max ?? "?"} Spielern`;
+    ul.replaceChildren(...(p.list || []).map((pl) => {
+      const li = el("li"), img = el("img");
+      img.src = `https://mc-heads.net/avatar/${encodeURIComponent(pl.uuid || pl.name)}/32`; img.alt = ""; img.width = img.height = 32;
+      li.append(img, el("span", null, pl.name));
+      return li;
+    }));
+  } catch {
+    txt.textContent = "Status gerade nicht abrufbar";
+  }
+}
+
+main();

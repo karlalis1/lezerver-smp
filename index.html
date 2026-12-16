@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de" class="d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Zerver SMP</title>
+<meta name="description" content="Le Zerver SMP – unser Minecraft-Projekt. IP, Live-Karte, Neuigkeiten und Modpack.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23e3a13b'/><rect x='4' y='4' width='8' height='8' fill='%23121c17'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top">
+  <a href="#" class="brand">Le Zerver <em>SMP</em></a>
+  <div class="links"><a href="#karte">Karte</a><a href="#news">Neuigkeiten</a><a href="#mitmachen">Mitmachen</a></div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="label">Minecraft Survival · Season 1</p>
+    <h1>Eine Welt.<br>Eine Season.<br><span>Alle zusammen.</span></h1>
+    <p class="lead">Le Zerver SMP ist unser gemeinsames Survival-Projekt: bauen, handeln, Geschichten schreiben. Wer dabei ist, steht auf der Whitelist.</p>
+    <a class="cta" id="cta" target="_blank" rel="noopener">Du willst mitmachen? <span>Zur Anmeldung →</span></a>
+  </div>
+
+  <aside class="panel">
+    <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Server wird geprüft…</span></div>
+    <button class="ip" id="ip" type="button" title="IP kopieren">
+      <span class="ip-label">Server-Adresse</span>
+      <span class="ip-value" id="ip-value">…</span>
+      <span class="ip-copy" id="ip-copy">Klicken zum Kopieren</span>
+    </button>
+    <dl class="facts">
+      <div><dt>Version</dt><dd id="ver">–</dd></div>
+      <div><dt>Voice</dt><dd>Simple Voice Chat</dd></div>
+    </dl>
+    <ul class="players" id="players"></ul>
+  </aside>
+</header>
+
+<main>
+  <section id="karte" class="reveal">
+    <div class="head"><span class="num">01</span><h2>Live-Karte</h2></div>
+    <div class="map" id="map-box"></div>
+  </section>
+
+  <section id="news" class="reveal">
+    <div class="head"><span class="num">02</span><h2>Neuigkeiten</h2></div>
+    <div class="news" id="news-list"></div>
+  </section>
+
+  <section id="mitmachen" class="reveal">
+    <div class="head"><span class="num">03</span><h2>So kommst du rein</h2></div>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>Anmelden</h3><p>Formular ausfüllen. Wir setzen dich auf die Whitelist.</p><a class="link" id="cta2" target="_blank" rel="noopener">Zum Formular →</a></li>
+      <li><span class="step-n">2</span><h3>Modpack holen</h3><div id="modpack"></div></li>
+      <li><span class="step-n">3</span><h3>Joinen</h3><p>Adresse kopieren, Server hinzufügen, verbinden. Bis zum Start wartest du am Spawn.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Le Zerver SMP</p>
+  <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
