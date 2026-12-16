@@ -97,6 +97,8 @@ h2 { font-size: clamp(34px, 4.6vw, 56px); }
 .step-n { font: 500 13px var(--mono); color: var(--accent); }
 .steps h3 { font-size: 26px; margin: 10px 0 8px; }
 .steps p { margin: 0 0 10px; color: var(--muted); }
+.steps p.req { color: var(--ink); font-weight: 600; }
+#modpack .link { display: inline-block; margin: 0 0 12px; }
 .link { font: 500 14px var(--mono); color: var(--accent); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); }
 .link:hover { background-size: 100% 1px; }
 

@@ -42,11 +42,16 @@ async function main() {
   if (!list.children.length) list.append(el("p", "muted", "Noch keine Neuigkeiten."));
 
   const mp = $("modpack"), m = data.modpack || {};
+  if (m.required) mp.append(el("p", "req", m.required));
+  if (m.voicechat) {
+    const v = el("a", "link", "Simple Voice Chat holen →"); v.href = m.voicechat; v.target = "_blank"; v.rel = "noopener";
+    mp.append(v);
+  }
+  if (m.note) mp.append(el("p", null, m.note));
   if (m.url) {
     const a = el("a", "link", `${m.name}${m.version ? " " + m.version : ""} herunterladen →`); a.href = m.url;
     mp.append(a);
   }
-  if (m.note) mp.append(el("p", null, m.note));
 
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));

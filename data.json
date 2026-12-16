@@ -6,10 +6,12 @@
   "bluemap": "http://92.5.16.177:8123",
   "discord": "",
   "modpack": {
-    "url": "",
+    "url": "https://github.com/karlalis1/lezerver-smp/releases/download/modpack-1.0.0/LeZerver-Modpack-1.0.0.mrpack",
     "name": "Le Zerver Modpack",
-    "version": "",
-    "note": "Kommt bald. Simple Voice Chat brauchst du trotzdem schon jetzt."
+    "version": "1.0.0",
+    "required": "Pflicht ist nur Simple Voice Chat (Fabric, Version 2.6.28 oder neuer).",
+    "voicechat": "https://modrinth.com/plugin/simple-voice-chat",
+    "note": "Das Modpack ist freiwillig: Performance, Shader, Weltkarte und mehr. Import in der Modrinth App über „Profil hinzufügen → Datei importieren“."
   },
   "announcements": [
     {
