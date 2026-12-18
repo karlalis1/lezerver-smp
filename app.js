@@ -66,7 +66,7 @@ async function main() {
       "Dann unter Spielen → Freunde den Server antippen und beitreten."),
     col("Whitelist", "Gib bei der Anmeldung deinen Xbox-Gamertag an, nicht den Java-Namen.",
       "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig."),
-    col("Voice Chat", "Geht über Discord: Tritt unserem Discord bei und gib im Spiel /dvc start ein.", "Dann hörst du die anderen in der Nähe und sie dich."));
+    col("Voice Chat", "Geht über Discord: Tritt unserem Discord bei und gib im Spiel /dvc start ein.", "Dann hörst du die anderen in der Nähe und sie dich.", "Wichtig: Discord am Handy oder PC benutzen, nicht auf der Konsole. Über Konsolen-Discord klingt deine Stimme verzerrt."));
   br.append(g);
 
   const rl = $("rules"), r = data.rules || {};
