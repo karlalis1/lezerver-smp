@@ -67,6 +67,15 @@ async function main() {
       "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig, Voice Chat geht auf Bedrock nicht."));
   br.append(g);
 
+  const rl = $("rules"), r = data.rules || {};
+  if (r.text) rl.append(el("p", "rules-main", r.text));
+  if (r.admin) rl.append(el("p", null, r.admin));
+  if (r.commands) {
+    const ul = el("ul", "cmds");
+    for (const [c, d] of r.commands) { const li = el("li"); li.append(el("code", null, c), el("span", null, d)); ul.append(li); }
+    rl.append(ul);
+  }
+
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 

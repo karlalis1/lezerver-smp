@@ -17,6 +17,32 @@
     "voicechat": "https://modrinth.com/plugin/simple-voice-chat",
     "note": "Das Modpack ist freiwillig: Performance, Shader, Weltkarte und mehr. Import in der Modrinth App über „Profil hinzufügen → Datei importieren“."
   },
+  "rules": {
+    "text": "Fast alles ist erlaubt: sprengen, klauen, Streiche spielen. Aber in Maßen: Die anderen sollen auch Spaß haben.",
+    "admin": "Probleme, Fragen oder Streit? Schreib ingame dem Admin karlali.",
+    "commands": [
+      [
+        "/spawn",
+        "Zurück zur Wolkeninsel"
+      ],
+      [
+        "/marker",
+        "Eigenen Punkt auf der Live-Karte setzen (1 pro Spieler)"
+      ],
+      [
+        "/clan",
+        "Clan gründen, einladen, Clan-Kürzel"
+      ],
+      [
+        "/sit",
+        "Hinsetzen"
+      ],
+      [
+        "V",
+        "Voice Chat (mit Simple Voice Chat)"
+      ]
+    ]
+  },
   "donate": "https://www.paypal.com/pools/c/9vidcIoPKf",
   "launch": "2026-12-19T15:00:00+01:00",
   "announcements": [

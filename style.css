@@ -104,6 +104,12 @@ h2 { font-size: clamp(34px, 4.6vw, 56px); }
 .step-n { font: 500 13px var(--mono); color: var(--accent); }
 .steps h3 { font-size: 26px; margin: 10px 0 8px; }
 .steps p { margin: 0 0 10px; color: var(--muted); }
+.rules { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 26px; max-width: 820px; }
+.rules p { margin: 0 0 12px; color: var(--muted); }
+.rules p.rules-main { color: var(--ink); font-size: 19px; font-weight: 600; }
+.cmds { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.cmds li { display: flex; gap: 14px; align-items: baseline; }
+.cmds code { font: 500 14px var(--mono); color: var(--accent); min-width: 90px; }
 .steps li.wide { grid-column: 1 / -1; }
 .bedrock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .bedrock h4 { margin: 6px 0 6px; font-size: 15px; color: var(--accent); }
