@@ -57,6 +57,7 @@ async function main() {
   const br = $("bedrock"), b = data.bedrock || {};
   const host = data.ip ? data.ip.split(":")[0] : "";
   const g = el("div", "bedrock");
+  g.style.gridTemplateColumns = "repeat(auto-fit, minmax(200px, 1fr))";
   const col = (t, ...ps) => { const d = el("div"); d.append(el("h4", null, t), ...ps.map((x) => el("p", null, x))); return d; };
   g.append(
     col("Handy, Tablet, Windows", "Spielen → Server → Server hinzufügen.",
@@ -64,12 +65,22 @@ async function main() {
     col("Xbox, PlayStation, Switch", b.friend ? `Füge „${b.friend}“ als Freund hinzu.` : "Füge unseren Server-Account als Freund hinzu (Name steht hier bald).",
       "Dann unter Spielen → Freunde den Server antippen und beitreten."),
     col("Whitelist", "Gib bei der Anmeldung deinen Xbox-Gamertag an, nicht den Java-Namen.",
-      "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig, Voice Chat geht auf Bedrock nicht."));
+      "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig."),
+    col("Voice Chat", "Geht über Discord: Tritt unserem Discord bei und gib im Spiel /dvc start ein.", "Dann hörst du die anderen in der Nähe und sie dich."));
   br.append(g);
 
   const rl = $("rules"), r = data.rules || {};
   if (r.text) rl.append(el("p", "rules-main", r.text));
   if (r.admin) rl.append(el("p", null, r.admin));
+  if (r.dims) {
+    const ul = el("ul", "cmds");
+    for (const [n, at] of r.dims) {
+      const d = new Date(at), li = el("li");
+      li.append(el("code", null, n), el("span", null, (d > new Date() ? "öffnet " : "offen seit ") + d.toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr"));
+      ul.append(li);
+    }
+    rl.append(ul);
+  }
   if (r.commands) {
     const ul = el("ul", "cmds");
     for (const [c, d] of r.commands) { const li = el("li"); li.append(el("code", null, c), el("span", null, d)); ul.append(li); }

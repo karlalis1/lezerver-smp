@@ -41,11 +41,26 @@
         "V",
         "Voice Chat (mit Simple Voice Chat)"
       ]
+    ],
+    "dims": [
+      [
+        "Nether",
+        "2026-12-20T13:00:00+01:00"
+      ],
+      [
+        "End",
+        "2026-12-26T15:00:00+01:00"
+      ]
     ]
   },
   "donate": "https://www.paypal.com/pools/c/9vidcIoPKf",
   "launch": "2026-12-19T15:00:00+01:00",
   "announcements": [
+    {
+      "date": "2026-12-18",
+      "title": "Nether und End öffnen später",
+      "text": "Zum Start gibt es nur die Oberwelt. Der Nether öffnet 22 Stunden nach dem Start, am Sonntag, 20. Dezember, um 13 Uhr. Das End folgt am Samstag, 26. Dezember, um 15 Uhr. Bis dahin bringen die Portale dich nicht rüber."
+    },
     {
       "date": "2026-12-18",
       "title": "Neuer Server + Bedrock",
