@@ -95,19 +95,28 @@ async function main() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 
-  if (data.launch) countdown(new Date(data.launch));
+  // Countdown chain: start, then each dimension from rules.dims
+  const evs = [["Start in", data.launch], ...((data.rules || {}).dims || []).map(([n, at]) => [`${n} öffnet in`, at])].filter((e) => e[1]);
+  if (evs.length) countdown(evs.map(([l, at]) => [l, new Date(at)]));
   if (!data.ip) { $("status-text").textContent = "Server startet bald"; return; }
   status(data);
   setInterval(() => status(data), 60000);
 }
 
-function countdown(at) {
+function countdown(evs) {
   const box = $("launch"), clock = $("launch-clock");
-  $("launch-date").textContent = at.toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr";
   const unit = (n, l) => `<span><b>${String(n).padStart(2, "0")}</b><small>${l}</small></span>`;
+  let cur = null;
   const tick = () => {
+    const next = evs.find(([, at]) => at > Date.now());
+    if (!next) { box.hidden = true; clearInterval(t); return; }
+    const [label, at] = next;
+    if (next !== cur) {
+      cur = next;
+      box.querySelector(".launch-label").textContent = label;
+      $("launch-date").textContent = at.toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr";
+    }
     const s = Math.floor((at - Date.now()) / 1000);
-    if (s <= 0) { box.hidden = true; clearInterval(t); return; }
     clock.innerHTML = unit(Math.floor(s / 86400), "Tage") + unit(Math.floor(s / 3600) % 24, "Std") + unit(Math.floor(s / 60) % 60, "Min") + unit(s % 60, "Sek");
   };
   box.hidden = false;
