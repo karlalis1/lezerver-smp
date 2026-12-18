@@ -1,9 +1,13 @@
 {
   "name": "Le Zerver SMP",
   "ip": "",
-  "version": "Java 26.3",
+  "version": "Java 26.3 + Bedrock",
   "signup": "https://forms.gle/EB9zLp5A5N6tV8Ez8",
-  "bluemap": "http://92.5.16.177:8123",
+  "bluemap": "http://srv910.godlike.club:26027",
+  "bedrock": {
+    "port": 26324,
+    "friend": ""
+  },
   "discord": "",
   "modpack": {
     "url": "https://github.com/karlalis1/lezerver-smp/releases/download/modpack-1.0.0/LeZerver-Modpack-1.0.0.mrpack",
@@ -16,6 +20,11 @@
   "donate": "https://www.paypal.com/pools/c/9vidcIoPKf",
   "launch": "2026-12-19T15:00:00+01:00",
   "announcements": [
+    {
+      "date": "2026-12-18",
+      "title": "Neuer Server + Bedrock",
+      "text": "Le Zerver SMP ist auf einen gemieteten Server umgezogen. Neu: Du kannst auch mit Bedrock (Handy, Konsole, Windows) joinen. Anleitung unten bei „So kommst du rein“."
+    },
     {
       "date": "2026-12-18",
       "title": "Start: Samstag, 15 Uhr",

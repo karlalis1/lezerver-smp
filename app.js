@@ -54,6 +54,19 @@ async function main() {
     mp.append(a);
   }
 
+  const br = $("bedrock"), b = data.bedrock || {};
+  const host = data.ip ? data.ip.split(":")[0] : "";
+  const g = el("div", "bedrock");
+  const col = (t, ...ps) => { const d = el("div"); d.append(el("h4", null, t), ...ps.map((x) => el("p", null, x))); return d; };
+  g.append(
+    col("Handy, Tablet, Windows", "Spielen → Server → Server hinzufügen.",
+      host ? `Adresse: ${host}   Port: ${b.port}` : "Adresse und Port stehen hier zum Start."),
+    col("Xbox, PlayStation, Switch", b.friend ? `Füge „${b.friend}“ als Freund hinzu.` : "Füge unseren Server-Account als Freund hinzu (Name steht hier bald).",
+      "Dann unter Spielen → Freunde den Server antippen und beitreten."),
+    col("Whitelist", "Gib bei der Anmeldung deinen Xbox-Gamertag an, nicht den Java-Namen.",
+      "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig, Voice Chat geht auf Bedrock nicht."));
+  br.append(g);
+
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 
