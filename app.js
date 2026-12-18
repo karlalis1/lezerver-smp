@@ -72,6 +72,8 @@ async function main() {
   const rl = $("rules"), r = data.rules || {};
   if (r.text) rl.append(el("p", "rules-main", r.text));
   if (r.admin) rl.append(el("p", null, r.admin));
+  const dc = () => { const a = el("a", "link", "Zum Discord →"); a.href = data.discord; a.target = "_blank"; a.rel = "noopener"; return a; };
+  if (data.discord) { rl.append(dc()); br.append(dc()); const n = $("nav-discord"); n.href = data.discord; n.hidden = false; }
   if (r.dims) {
     const ul = el("ul", "cmds");
     for (const [n, at] of r.dims) {

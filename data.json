@@ -8,7 +8,7 @@
     "port": 26324,
     "friend": ""
   },
-  "discord": "",
+  "discord": "https://discord.gg/AQP5KAzsG5",
   "modpack": {
     "url": "https://github.com/karlalis1/lezerver-smp/releases/download/modpack-1.0.0/LeZerver-Modpack-1.0.0.mrpack",
     "name": "Le Zerver Modpack",
@@ -19,7 +19,7 @@
   },
   "rules": {
     "text": "Fast alles ist erlaubt: sprengen, klauen, Streiche spielen. Aber in Maßen: Die anderen sollen auch Spaß haben.",
-    "admin": "Probleme, Fragen oder Streit? Schreib ingame dem Admin karlali.",
+    "admin": "Probleme, Fragen oder Streit? Melde dich beim Admin: ingame bei karlali oder auf unserem Discord.",
     "commands": [
       [
         "/spawn",
