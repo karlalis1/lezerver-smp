@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 /* Le Zerver SMP: night forest with lantern amber (theme vars on html.d) */
 .d {
   --bg: #121c17; --surface: #18251e; --ink: #ece4d3; --muted: #97a492; --rule: #2a3a31;
