@@ -65,7 +65,7 @@ async function main() {
     col("Xbox, PlayStation, Switch", b.friend ? `Füge „${b.friend}“ als Freund hinzu.` : "Füge unseren Server-Account als Freund hinzu (Name steht hier bald).",
       "Dann unter Spielen → Freunde den Server antippen und beitreten."),
     col("Whitelist", "Gib bei der Anmeldung deinen Xbox-Gamertag an, nicht den Java-Namen.",
-      "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig."),
+      "Im Spiel heißt du dann mit Punkt davor, z. B. .Steve. Kein Mod nötig.", "Hinsetzen: Antippen klappt auf Bedrock nicht. Stell dich aufs Kissen und gib /sit ein."),
     col("Voice Chat", "Geht über Discord: Tritt unserem Discord bei und gib im Spiel /dvc start ein.", "Dann hörst du die anderen in der Nähe und sie dich."));
   br.append(g);
 
