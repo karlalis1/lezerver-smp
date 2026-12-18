@@ -1,9 +1,9 @@
 {
   "name": "Le Zerver SMP",
-  "ip": "srv910.godlike.club:26994",
+  "ip": "le-zever.godlike.club",
   "version": "Java 26.3 + Bedrock",
   "signup": "https://forms.gle/EB9zLp5A5N6tV8Ez8",
-  "bluemap": "http://srv910.godlike.club:26027",
+  "bluemap": "http://le-zever.godlike.club:26027",
   "bedrock": {
     "port": 26324,
     "friend": ""
