@@ -38,6 +38,10 @@
         "Hinsetzen"
       ],
       [
+        "/imageframe create <name> <bildlink> <breite> <höhe>",
+        "Bild auf Item-Frames bringen. Der Link muss direkt aufs Bild zeigen (.png oder .jpg, z. B. von Imgur oder Discord), Breite und Höhe in Frames."
+      ],
+      [
         "V",
         "Voice Chat (mit Simple Voice Chat)"
       ]
