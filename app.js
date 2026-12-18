@@ -50,8 +50,11 @@ async function main() {
   }
   if (m.note) mp.append(el("p", null, m.note));
   if (m.url) {
-    const a = el("a", "link", `${m.name}${m.version ? " " + m.version : ""} herunterladen →`); a.href = m.url;
-    mp.append(a);
+    const sub = `${m.version ? "Version " + m.version + " · " : ""}.mrpack für die Modrinth App ↓`;
+    const a = el("a", "cta mp-dl", m.name || "Modpack"); a.href = m.url;
+    a.append(el("span", null, sub));
+    mp.prepend(a);
+    const h = $("cta-mp"); h.href = m.url; $("cta-mp-sub").textContent = sub; h.hidden = false;
   }
 
   const br = $("bedrock"), b = data.bedrock || {};
