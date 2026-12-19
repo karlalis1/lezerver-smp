@@ -139,6 +139,9 @@ async function status(data) {
       li.append(img, el("span", null, pl.name));
       return li;
     }));
+    // Geyser hides Bedrock players from the server-list sample, so only their count is known.
+    const hidden = (p.online ?? 0) - (p.list || []).length;
+    if (hidden > 0) ul.append(el("li", "more", `+ ${hidden} weitere${hidden > 1 ? "" : "r"} (Bedrock)`));
   } catch {
     txt.textContent = "Status gerade nicht abrufbar";
   }

@@ -70,6 +70,7 @@ h1 span { color: var(--accent); }
 .players { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .players:empty { display: none; }
 .players li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--rule); border-radius: 6px; font: 500 13px var(--mono); }
+.players .more { padding-left: 12px; color: var(--muted); }
 .players img { border-radius: 3px; image-rendering: pixelated; }
 
 /* sections */
