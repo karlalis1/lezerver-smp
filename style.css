@@ -140,3 +140,16 @@ footer p { margin: 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .status.on .dot { animation: none; }
 }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.tabs button { font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); color: var(--muted); cursor: pointer; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.board { list-style: none; padding: 0; margin: 0; max-width: 640px; counter-reset: rank; }
+.board li { display: flex; align-items: center; gap: 14px; padding: 10px 4px; border-bottom: 1px solid var(--rule); counter-increment: rank; }
+.board li::before { content: counter(rank); width: 2ch; font: 500 14px var(--mono); color: var(--muted); text-align: right; }
+.board li:first-child::before { color: var(--accent); }
+.board img { border-radius: 4px; image-rendering: pixelated; }
+.board .who { flex: 1; }
+.board b { font: 500 15px var(--mono); }
+.stat-note { margin-top: 14px; font-size: 13px; }

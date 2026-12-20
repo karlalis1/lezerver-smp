@@ -95,6 +95,7 @@ async function main() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 
+  if (data.stats) stats(data.stats);
   // Countdown chain: start, then each dimension from rules.dims
   const evs = [["Start in", data.launch], ...((data.rules || {}).dims || []).map(([n, at]) => [`${n} öffnet in`, at])].filter((e) => e[1]);
   if (evs.length) countdown(evs.map(([l, at]) => [l, new Date(at)]));
@@ -122,6 +123,36 @@ function countdown(evs) {
   box.hidden = false;
   const t = setInterval(tick, 1000);
   tick();
+}
+
+const STAT_TABS = [
+  ["deaths", "Tode", "☠"], ["hours", "Spielzeit", "Std"], ["mob_kills", "Mob-Kills", "Kills"],
+  ["player_kills", "PvP-Kills", "Kills"], ["mined", "Abgebaut", "Blöcke"], ["km", "Unterwegs", "km"], ["jumps", "Sprünge", ""],
+];
+
+async function stats(url) {
+  let d;
+  try { d = await (await fetch(url, { cache: "no-store" })).json(); } catch { return; }
+  if (!d.players?.length) return;
+  const tabs = $("stat-tabs"), board = $("stat-board");
+  const show = (key, unit, btn) => {
+    for (const b of tabs.children) b.setAttribute("aria-selected", b === btn);
+    const rows = [...d.players].sort((a, b) => b[key] - a[key]).slice(0, 10);
+    board.replaceChildren(...rows.map((p) => {
+      const li = el("li"), img = el("img");
+      img.src = `https://mc-heads.net/avatar/${encodeURIComponent(p.uuid)}/32`; img.alt = ""; img.width = img.height = 32;
+      li.append(img, el("span", "who", p.name), el("b", null, `${p[key].toLocaleString("de-DE")} ${unit}`.trim()));
+      return li;
+    }));
+  };
+  for (const [key, label, unit] of STAT_TABS) {
+    const b = el("button", null, label); b.type = "button"; b.setAttribute("role", "tab");
+    b.onclick = () => show(key, unit, b);
+    tabs.append(b);
+  }
+  tabs.firstChild.click();
+  $("stat-note").textContent = "Stand: " + new Date(d.updated * 1000).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr · wird stündlich aktualisiert";
+  $("statistik").hidden = false;
 }
 
 async function status(data) {

@@ -85,5 +85,6 @@
       "title": "Anmeldung offen",
       "text": "Formular ausfüllen, dann kommst du auf die Whitelist."
     }
-  ]
+  ],
+  "stats": "https://raw.githubusercontent.com/karlalis1/lezerver-smp/stats/stats.json"
 }
