@@ -152,4 +152,6 @@ footer p { margin: 0; }
 .board img { border-radius: 4px; image-rendering: pixelated; }
 .board .who { flex: 1; }
 .board b { font: 500 15px var(--mono); }
+.board-more { display: block; width: 100%; max-width: 640px; margin-top: 14px; padding: 11px 14px; font: 500 13px var(--mono); border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--accent); cursor: pointer; transition: border-color .2s var(--ease); }
+.board-more:hover { border-color: var(--accent); }
 .stat-note { margin-top: 14px; font-size: 13px; }

@@ -134,10 +134,12 @@ async function stats(url) {
   let d;
   try { d = await (await fetch(url, { cache: "no-store" })).json(); } catch { return; }
   if (!d.players?.length) return;
-  const tabs = $("stat-tabs"), board = $("stat-board");
+  const tabs = $("stat-tabs"), board = $("stat-board"), more = $("stat-more"), TOP = 10;
+  let open = false, current;
   const show = (key, unit, btn) => {
+    current = [key, unit, btn];
     for (const b of tabs.children) b.setAttribute("aria-selected", b === btn);
-    const rows = [...d.players].sort((a, b) => b[key] - a[key]).slice(0, 10);
+    const rows = [...d.players].sort((a, b) => b[key] - a[key]).slice(0, open ? undefined : TOP);
     board.replaceChildren(...rows.map((p) => {
       const li = el("li"), img = el("img");
       img.src = `https://mc-heads.net/avatar/${encodeURIComponent(p.uuid)}/32`; img.alt = ""; img.width = img.height = 32;
@@ -150,6 +152,10 @@ async function stats(url) {
     b.onclick = () => show(key, unit, b);
     tabs.append(b);
   }
+  const label = () => { more.textContent = open ? "Weniger anzeigen" : `Alle ${d.players.length} anzeigen`; more.setAttribute("aria-expanded", open); };
+  more.onclick = () => { open = !open; label(); show(...current); };
+  more.hidden = d.players.length <= TOP;
+  label();
   tabs.firstChild.click();
   $("stat-note").textContent = "Stand: " + new Date(d.updated * 1000).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr · wird stündlich aktualisiert";
   $("statistik").hidden = false;
