@@ -10,12 +10,12 @@
   },
   "discord": "https://discord.gg/AQP5KAzsG5",
   "modpack": {
-    "url": "https://github.com/karlalis1/lezerver-smp/releases/download/modpack-1.0.1/LeZerver-Modpack-1.0.1.mrpack",
+    "url": "https://github.com/karlalis1/lezerver-smp/releases/download/modpack-1.0.2/LeZerver-Modpack-1.0.2.mrpack",
     "name": "Le Zerver Modpack",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "required": "Pflicht ist nur Simple Voice Chat (Fabric, Version 2.6.28 oder neuer).",
     "voicechat": "https://modrinth.com/plugin/simple-voice-chat",
-    "note": "Das Modpack ist freiwillig: Performance, Shader, Weltkarte und mehr. Import in der Modrinth App über „Profil hinzufügen → Datei importieren“."
+    "note": "Das Modpack ist freiwillig: Performance, Shader, Weltkarte, Fernsicht und Werkzeug-Warnung. Import in der Modrinth App über „Profil hinzufügen → Datei importieren“."
   },
   "rules": {
     "text": "Fast alles ist erlaubt: sprengen, klauen, Streiche spielen. Aber in Maßen: Die anderen sollen auch Spaß haben.",
