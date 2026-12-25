@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <nav class="top">
   <a href="#" class="brand">Le Zerver <em>SMP</em></a>
-  <div class="links"><a href="#karte">Karte</a><a href="#news">Neuigkeiten</a><a href="#statistik">Statistik</a><a href="#mitmachen">Mitmachen</a><a href="#modpack">Modpack</a><a href="#bedrock-sec">Bedrock</a><a href="#regeln">Regeln</a><a href="#spenden">Spenden</a><a id="nav-discord" target="_blank" rel="noopener" hidden>Discord</a></div>
+  <div class="links"><a href="#karte">Karte</a><a href="#news">Neuigkeiten</a><a href="#events">Events</a><a href="#statistik">Statistik</a><a href="#mitmachen">Mitmachen</a><a href="#modpack">Modpack</a><a href="#bedrock-sec">Bedrock</a><a href="#regeln">Regeln</a><a href="#spenden">Spenden</a><a id="nav-discord" target="_blank" rel="noopener" hidden>Discord</a></div>
 </nav>
 
 <header class="hero">
@@ -57,8 +57,14 @@
     <div class="news" id="news-list"></div>
   </section>
 
+  <section id="events" class="reveal" hidden>
+    <div class="head"><span class="num">03</span><h2>Nächste Events</h2></div>
+    <div class="news" id="event-list"></div>
+    <p class="muted stat-note">Eigenes Event? Im Spiel vorschlagen: <code>/event neu 28.12. 20:00 Titel</code>. Ein Admin gibt es frei.</p>
+  </section>
+
   <section id="statistik" class="reveal" hidden>
-    <div class="head"><span class="num">03</span><h2>Statistik</h2></div>
+    <div class="head"><span class="num">04</span><h2>Statistik</h2></div>
     <div class="tabs" id="stat-tabs" role="tablist"></div>
     <ol class="board" id="stat-board"></ol>
     <button class="board-more" id="stat-more" type="button" aria-controls="stat-board" aria-expanded="false" hidden></button>
@@ -66,7 +72,7 @@
   </section>
 
   <section id="mitmachen" class="reveal">
-    <div class="head"><span class="num">04</span><h2>So kommst du rein</h2></div>
+    <div class="head"><span class="num">05</span><h2>So kommst du rein</h2></div>
     <ol class="steps">
       <li><span class="step-n">1</span><h3>Anmelden</h3><p>Formular ausfüllen. Wir setzen dich auf die Whitelist.</p><a class="link" id="cta2" target="_blank" rel="noopener">Zum Formular →</a></li>
       <li><span class="step-n">2</span><h3>Mods holen</h3><div id="modpack"></div></li>
@@ -75,17 +81,17 @@
   </section>
 
   <section id="bedrock-sec" class="reveal">
-    <div class="head"><span class="num">05</span><h2>Mit Bedrock spielen</h2></div>
+    <div class="head"><span class="num">06</span><h2>Mit Bedrock spielen</h2></div>
     <div class="rules" id="bedrock"></div>
   </section>
 
   <section id="regeln" class="reveal">
-    <div class="head"><span class="num">06</span><h2>Regeln</h2></div>
+    <div class="head"><span class="num">07</span><h2>Regeln</h2></div>
     <div class="rules" id="rules"></div>
   </section>
 
   <section id="spenden" class="reveal">
-    <div class="head"><span class="num">07</span><h2>Server unterstützen</h2></div>
+    <div class="head"><span class="num">08</span><h2>Server unterstützen</h2></div>
     <div class="donate">
       <p>Der Server läuft auf gemieteter Hardware und kostet jeden Monat Geld. Wenn du etwas beisteuern willst, hilft jeder Euro, damit Le Zerver SMP online bleibt. Freiwillig, kein Vorteil im Spiel.</p>
       <a class="cta" id="donate" target="_blank" rel="noopener">Spenden <span>PayPal-Sammeltopf →</span></a>
@@ -97,6 +103,6 @@
   <p>Le Zerver SMP</p>
   <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt.</p>
 </footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

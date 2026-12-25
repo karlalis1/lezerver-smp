@@ -95,6 +95,7 @@ async function main() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));
 
+  if (data.events) events(data.events);
   if (data.stats) stats(data.stats);
   // Countdown chain: start, then each dimension from rules.dims
   const evs = [["Start in", data.launch], ...((data.rules || {}).dims || []).map(([n, at]) => [`${n} öffnet in`, at])].filter((e) => e[1]);
@@ -159,6 +160,32 @@ async function stats(url) {
   tabs.firstChild.click();
   $("stat-note").textContent = "Stand: " + new Date(d.updated * 1000).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr · wird stündlich aktualisiert";
   $("statistik").hidden = false;
+}
+
+async function events(url) {
+  let d;
+  try { d = await (await fetch(url, { cache: "no-store" })).json(); } catch { return; }
+  if (!Array.isArray(d.events)) return;
+  const list = $("event-list"), left = (ms) => {
+    const m = Math.ceil(ms / 60000);
+    if (m <= 0) return "läuft gerade";
+    if (m < 60) return `in ${m} Min`;
+    if (m < 2880) return `in ${Math.floor(m / 60)} Std ${m % 60} Min`;
+    return `in ${Math.floor(m / 1440)} Tagen`;
+  };
+  const show = () => {
+    const now = Date.now(), open = d.events.filter((e) => now < e.at + 3600000); // a started event stays for one hour, like in the game
+    list.replaceChildren(...open.map((e) => {
+      const c = el("article", "card post");
+      c.append(el("time", null, new Date(e.at).toLocaleString("de-DE", { timeZone: "Europe/Berlin", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr"),
+        el("h3", null, e.title), el("p", null, `${left(e.at - now)} · von ${e.by}`));
+      return c;
+    }));
+    if (!open.length) list.append(el("p", "muted", "Gerade ist kein Event geplant."));
+  };
+  show();
+  setInterval(show, 30000);
+  $("events").hidden = false;
 }
 
 async function status(data) {

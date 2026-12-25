@@ -30,6 +30,10 @@
         "Eigenen Punkt auf der Live-Karte setzen (1 pro Spieler)"
       ],
       [
+        "/event",
+        "Nächste Events ansehen und eigene vorschlagen"
+      ],
+      [
         "/clan",
         "Clan gründen, einladen, Clan-Kürzel"
       ],
@@ -86,5 +90,6 @@
       "text": "Formular ausfüllen, dann kommst du auf die Whitelist."
     }
   ],
+  "events": "https://raw.githubusercontent.com/karlalis1/lezerver-smp/stats/events.json",
   "stats": "https://raw.githubusercontent.com/karlalis1/lezerver-smp/stats/stats.json"
 }
